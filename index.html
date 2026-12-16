@@ -3604,6 +3604,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
  },
  "changelog": [
   {
+   "version": "2.76",
+   "date": "Dec 16, 2026",
+   "title": "What happens if you drop out",
+   "changes": [
+    "If you drop out after a booking's free cancellation date, you still owe your share of it. The dates we know so far are listed with the bills on the Budget tab."
+   ]
+  },
+  {
    "version": "2.75",
    "date": "Dec 16, 2026",
    "title": "Who's covering which bill",
@@ -6242,7 +6250,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     "lodgingId": "tokyo2",
     "split": 2
    }
-  ]
+  ],
+  "rule": "If you drop out after a booking's free cancellation date, you still owe your share of it. Dates so far: Motoyu Kansuiro about Sep 10 (not booked yet), Sunshine City Prince Oct 3 and Oct 16, Benton Guesthouse Oct 5. We'll add the rest as we book."
  }
 }</script>
 
@@ -8491,7 +8500,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     const open = items.filter(b=> !payWho(b)).length;
     const total = items.reduce((s,b)=> s + payAmt(b).v, 0);
     document.getElementById('pay-sum').innerHTML = `<b>${open ? `${open} of ${items.length} still open.` : 'All covered.'}</b> An even share of all of these is about <b>${fmt(Math.round(total / (state.headcount||1)))}</b> each.` +
-      (live ? '' : ' To claim one, pick your name on the <b>Who Pays</b> tab of the trip sheet, or tell Son.');
+      (live ? '' : ' To claim one, pick your name on the <b>Who Pays</b> tab of the trip sheet, or tell Son.') + (state.payers.rule ? `<div style="margin-top:8px;"><b>Dropping out:</b> ${esc(state.payers.rule)}</div>` : '');
     const row = document.getElementById('pay-me-row'), sel = document.getElementById('pay-me');
     row.style.display = payEndpoint() ? '' : 'none';
     sel.innerHTML = '<option value="">Pick your name…</option>' + rosterNames().map(n=>`<option${n===SU.me?' selected':''}>${esc(n)}</option>`).join('');
