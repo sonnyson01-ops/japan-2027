@@ -935,6 +935,34 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .btn.danger{ background:transparent; color:var(--vermillion); border:1px solid var(--vermillion-dim); }
   .btn.small{ padding:6px 10px; font-size:10.5px; }
 
+  /* ---------- bookings tab ---------- */
+  .bk-sum{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 16px; max-width:760px; }
+  .bk-sum > div{ background:var(--paper-card); border:1px solid var(--line); border-radius:3px; padding:10px 14px; }
+  .bk-sum b{ display:block; font-family:'JetBrains Mono',monospace; font-size:24px; line-height:1.15; color:var(--indigo); }
+  .bk-sum span{ font-size:12.5px; color:#5a6b74; }
+  .bk-filters{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+  .bk-chip{ font:inherit; font-size:13.5px; font-weight:700; min-height:40px; padding:8px 14px; border:1px solid var(--line); border-radius:20px; background:#fff; color:var(--indigo); cursor:pointer; }
+  .bk-chip:hover{ border-color:var(--indigo); }
+  .bk-chip[aria-pressed="true"]{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .bk-chip:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .bk-month{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:18px; margin:20px 0 8px; }
+  .bk-row{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) 128px; gap:6px 20px; padding:13px 16px; border-bottom:1px solid var(--line); }
+  .bk-row:last-child{ border-bottom:none; }
+  .bk-name{ font-weight:700; font-size:15px; line-height:1.35; }
+  .bk-meta{ font-size:12.5px; color:#5a6b74; line-height:1.5; margin-top:2px; }
+  .bk-next{ font-size:14px; line-height:1.45; }
+  .bk-how{ font-size:12.5px; color:#3d4a52; line-height:1.5; margin-top:4px; overflow-wrap:anywhere; }
+  .bk-how a{ color:var(--vermillion); font-weight:600; }
+  .bk-side{ text-align:right; }
+  .bk-st{ display:inline-block; font-size:12px; font-weight:700; padding:4px 9px; border-radius:3px; white-space:nowrap; background:var(--indigo-pale); color:var(--indigo); }
+  .bk-st.wait{ background:#f3e9cf; color:#6b4e0e; }
+  .bk-st.done{ background:#e3e8dc; color:#3f4b35; }
+  .bk-st.skip{ background:var(--paper-dim); color:#5a6b74; }
+  .bk-due{ font-size:12.5px; color:#5a6b74; margin-top:6px; line-height:1.4; }
+  .bk-due.soon{ color:var(--vermillion); font-weight:700; }
+  .bk-who{ font-size:12.5px; margin-top:3px; }
+  @media (max-width:760px){ .bk-row{ grid-template-columns:1fr; } .bk-side{ text-align:left; display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; } .bk-due,.bk-who{ margin-top:0; } .bk-sum > div{ padding:9px 10px; } }
+
   /* ---------- itinerary tab ---------- */
   .day-list{ display:flex; flex-direction:column; gap:14px; }
   .day-card{
@@ -2580,6 +2608,437 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "notes": "The pick for the last two nights. Not booked yet; Son contacted them on Dec 16, 2026 and we're waiting on a reply. We need 6 twin rooms. The cost is an estimate at about $242 a room per night (2026 weekend average), or about $242 each for the stay. It's a Friday and Saturday, so it could run higher.\n3 min walk from Shinjuku Station's South Exit and from the Busta Shinjuku bus terminal. The airport bus from Haneda stops at the hotel (about an hour, ¥1,400). Twins are about 23 m². Check-in 3 PM, check-out 11 AM, and the front desk can hold bags.\nLuggage: the big suitcases ship straight here from the Osaka hotel on Oct 18. The hotel's website says to write the guest's name and check-in date, and to set the delivery date to check-in day (Oct 22).\nPhone: +81-3-3375-3211.\nBackups:\n1. Tokyu Stay Shinjuku: in Shinjuku-sanchome, 2 min from the subway, lots of late-night food. 22 m² twins. About $250 to $360 a room per night.\n2. Shin-Okubo house: sleeps 15, 6 bedrooms, 2 bathrooms, quiet after 9 PM, and it can't receive luggage. Price not checked. https://www.airbnb.com/rooms/1464889637358508983"
   }
  ],
+ "bookings": {
+  "items": [
+   {
+    "name": "Tokyo hotel, Oct 9 to 12 (Sunshine City Prince or Metropolitan)",
+    "type": "Stay",
+    "day": 2,
+    "time": "3 nights",
+    "for": "12",
+    "status": "Waiting on reply",
+    "contacted": "2026-12-15",
+    "next": "Hear back, or call both hotels in early January",
+    "by": "2027-01-31",
+    "who": "Son",
+    "how": "Prince: call +81-3-3988-1111. Metropolitan: call +81-3-3980-1111.",
+    "notes": "6 non-smoking twins. Book the Prince if it's within about $30 a room per night.",
+    "lodgingId": "tokyohotels"
+   },
+   {
+    "name": "Osaka hotel, Oct 15 to 18 (Royal Classic Osaka)",
+    "type": "Stay",
+    "day": 8,
+    "time": "3 nights",
+    "for": "12",
+    "status": "Waiting on reply",
+    "contacted": "2026-12-15",
+    "next": "Hear back, or call in early January",
+    "by": "2027-01-31",
+    "who": "Son",
+    "how": "Call +81-6-6633-0030 or https://www.booking.com/hotel/jp/royal-classic-osaka.html",
+    "notes": "Also asked about 2 van spaces and shipping 12 suitcases.",
+    "lodgingId": "osaka"
+   },
+   {
+    "name": "Hotel Wood Takayama, Oct 13 to 15",
+    "type": "Stay",
+    "day": 6,
+    "time": "2 nights",
+    "for": "12",
+    "status": "Waiting on reply",
+    "contacted": "2026-12-16",
+    "next": "Hear back, or call in early January. Check for open dates in early March",
+    "by": "2027-01-31",
+    "who": "Son",
+    "how": "Call +81-577-62-8888 or https://www.ikyu.com/00082251/",
+    "notes": "4 rooms with 3 beds each. Backups: Hotel Around Takayama, then the Airbnb.",
+    "lodgingId": "hotelwood"
+   },
+   {
+    "name": "Hotel Sunroute Plaza Shinjuku, Oct 22 to 24",
+    "type": "Stay",
+    "day": 15,
+    "time": "2 nights",
+    "for": "12",
+    "status": "Waiting on reply",
+    "contacted": "2026-12-16",
+    "next": "Hear back, or call in early January",
+    "by": "2027-01-31",
+    "who": "Son",
+    "how": "Call +81-3-3375-3211 or https://en.sotetsu-hotels.com/sunroute/plazashinjuku/",
+    "notes": "6 non-smoking twins. Backup: Tokyu Stay Shinjuku.",
+    "lodgingId": "tokyo2"
+   },
+   {
+    "name": "Motoyu Kansuiro, Oct 12 (Hakone)",
+    "type": "Stay",
+    "day": 5,
+    "time": "1 night",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Email to ask about a group booking. If they say wait, book Apr 14 at 11 AM ET when it opens",
+    "by": "2027-02-15",
+    "who": "Son",
+    "how": "https://www.ikyu.com/en-us/00030240/",
+    "notes": "Two 6-person rooms with dinner. Confirm the tattoo policy.",
+    "lodgingId": "kansuiro"
+   },
+   {
+    "name": "Scooters, Oct 20 to 21 (Shimarider Mukaishima)",
+    "type": "Travel",
+    "day": 13,
+    "time": "2 days",
+    "for": "12",
+    "status": "Waiting on reply",
+    "contacted": "2026-12-15",
+    "next": "Hear back, or message them on LINE in early January",
+    "by": "2027-02-15",
+    "who": "Son",
+    "how": "shimariderst@gmail.com, LINE lin.ee/Av1YMNC, or https://www.shimarider.com/",
+    "notes": "12 of the 50cc scooters, kept overnight. Upload licenses at least 3 days before."
+   },
+   {
+    "name": "Flights to Japan",
+    "type": "Travel",
+    "day": 1,
+    "time": "",
+    "for": "Everyone",
+    "status": "To book",
+    "contacted": "",
+    "next": "Son buys first (mid to late March), then everyone books to match",
+    "by": "2027-03-31",
+    "who": "Each person",
+    "how": "Any airline. Target $1,000 or less.",
+    "notes": "Please don't buy before Son does. Tick Flight booked on the Squad tab when you have yours."
+   },
+   {
+    "name": "Benton Guesthouse, Oct 20 (Omishima)",
+    "type": "Stay",
+    "day": 13,
+    "time": "1 night",
+    "for": "12",
+    "status": "Booked",
+    "contacted": "2026-12-15",
+    "next": "Send the final head count and change the booking from 10 to 12",
+    "by": "2027-03-31",
+    "who": "Son",
+    "how": "Through Airbnb: https://www.airbnb.com/rooms/902413133356587873",
+    "notes": "Free to cancel through Oct 5, 2027.",
+    "lodgingId": "setoda"
+   },
+   {
+    "name": "Onomichi house, Oct 18 to 22",
+    "type": "Stay",
+    "day": 11,
+    "time": "4 nights",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Book it, and reserve 2 parking spots for the vans",
+    "by": "2027-04-01",
+    "who": "Son",
+    "how": "https://www.airbnb.com/rooms/1371317586923556617",
+    "notes": "Shimarider may run this house too. Son asked them.",
+    "lodgingId": "onomichi"
+   },
+   {
+    "name": "Hiroshima to Haneda flight, Oct 22",
+    "type": "Travel",
+    "day": 15,
+    "time": "About 12:30 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Book all 12 on the same flight",
+    "by": "2027-05-31",
+    "who": "Open",
+    "how": "ANA or JAL website",
+    "notes": "Pick a fare with a checked bag for souvenirs."
+   },
+   {
+    "name": "2 rental minivans, Oct 11 to 22",
+    "type": "Travel",
+    "day": 4,
+    "time": "8 AM pickup",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Book both vans, one way",
+    "by": "2027-06-30",
+    "who": "Open",
+    "how": "Toyota Rent a Car or similar",
+    "notes": "Pick up in Tokyo, drop off at Hiroshima Airport. Must be under 2 m tall."
+   },
+   {
+    "name": "Osaka Aquarium tickets",
+    "type": "Experience",
+    "day": 9,
+    "time": "About 3 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Timed tickets go on sale about 30 days ahead",
+    "by": "2027-09-16",
+    "who": "Each person",
+    "how": "https://www.kaiyukan.com/language/eng/",
+    "notes": "About ¥2,700 to ¥3,500. Saturday slots go fast."
+   },
+   {
+    "name": "Muscle Girls Bar",
+    "type": "Experience",
+    "day": 2,
+    "time": "9:15 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Book one group slot once sign-ups settle",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Their website or Klook. Info: https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-ikebukuro/activity-water_activities/ac0168642/",
+    "notes": "About ¥6,000 each. Ask if they can seat everyone at once."
+   },
+   {
+    "name": "Mo-Mo-Paradise Ikebukuro",
+    "type": "Restaurant",
+    "day": 3,
+    "time": "7:30 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "https://www.tablecheck.com/en/nabezo-sunshine",
+    "notes": "Shabu-shabu, 100 minutes all you can eat. Ask for a private room."
+   },
+   {
+    "name": "My CUPNOODLES Factory (Cup Noodles Museum)",
+    "type": "Experience",
+    "day": 4,
+    "time": "2:30 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Book timed slots",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "https://www.cupnoodles-museum.jp/en/yokohama/",
+    "notes": "Oct 11 is a holiday, so it can sell out."
+   },
+   {
+    "name": "Matsumoto Castle tickets",
+    "type": "Experience",
+    "day": 6,
+    "time": "1:15 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Buy timed e-tickets",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "https://www.matsumoto-castle.jp/",
+    "notes": "¥1,200 each. Last entry is 4:30 PM if the drive runs late."
+   },
+   {
+    "name": "Ajihei (Takayama)",
+    "type": "Restaurant",
+    "day": 6,
+    "time": "7 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve the upstairs tatami room",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 0577-35-1063. Info: https://tabelog.com/en/gifu/A2104/A210401/21001384/",
+    "notes": "Ask for the all-you-can-drink plan."
+   },
+   {
+    "name": "Ajikura Tengoku (Takayama)",
+    "type": "Restaurant",
+    "day": 7,
+    "time": "6:30 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "http://www.ajikura.jp/",
+    "notes": "Hida beef yakiniku, and it's popular. Backup: Akariya."
+   },
+   {
+    "name": "Tanuki Chaya (Osaka)",
+    "type": "Restaurant",
+    "day": 8,
+    "time": "7:30 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve a private room",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 06-6647-0009 or https://gurunavi.com/ja/k020611/rst",
+    "notes": "Confirm they have a private room for 12. Backup: Kani Douraku."
+   },
+   {
+    "name": "Acchichi Honpo (Dotonbori)",
+    "type": "Restaurant",
+    "day": 9,
+    "time": "7:30 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve once sign-ups settle",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 06-7860-6888 or https://gurunavi.com/en/kd4h000/rst",
+    "notes": "Takoyaki and okonomiyaki. Backup: Dotonbori Daihall."
+   },
+   {
+    "name": "Kyoto Racecourse",
+    "type": "Experience",
+    "day": 10,
+    "time": "10:15 AM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Check the race card, and whether entry is sold at the gate",
+    "by": "2027-09-30",
+    "who": "Son",
+    "how": "https://japanracing.jp/en/racing/go_racing/jra_racecourses/j03.html",
+    "notes": "No reserved seats needed for the short visit. Bring cash."
+   },
+   {
+    "name": "Yakiniku Daibokujo, Kobe beef (Dotonbori)",
+    "type": "Restaurant",
+    "day": 10,
+    "time": "7 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve once sign-ups settle",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 06-6214-5529 or https://gurunavi.com/en/kahb205/rst",
+    "notes": "The all-you-can-eat Kobe beef course is ¥13,200."
+   },
+   {
+    "name": "Tamaganzou (Onomichi)",
+    "type": "Restaurant",
+    "day": 12,
+    "time": "7 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve once sign-ups settle",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 0848-29-4109 or https://gurunavi.com/en/y027005/rst/",
+    "notes": "Seafood izakaya. Backup: Tomoichi."
+   },
+   {
+    "name": "Kakizaemon (Onomichi)",
+    "type": "Restaurant",
+    "day": 14,
+    "time": "6:30 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve the upstairs tatami room",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 0848-38-7871 or https://gurunavi.com/en/ya4d800/rst/",
+    "notes": "Oyster banquet course with all you can drink."
+   },
+   {
+    "name": "Shinjuku Sushi Yokota",
+    "type": "Restaurant",
+    "day": 15,
+    "time": "6 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve, and pick one course for the group",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "https://tabelog.com/en/tokyo/A1304/A130401/13261620/",
+    "notes": "Ask about a private room, allergies and the cancellation fee. Backup: Sasano Moto-Azabu."
+   },
+   {
+    "name": "Zauo fishing restaurant (Shibuya)",
+    "type": "Restaurant",
+    "day": 16,
+    "time": "11:30 AM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve once sign-ups settle",
+    "by": "2027-09-30",
+    "who": "Don",
+    "how": "TableCheck (choose Shibuya): https://www.tablecheck.com/en/shops/zauo-meguro/reserve",
+    "notes": "Part of Don's plan."
+   },
+   {
+    "name": "Ginza Happo seafood buffet",
+    "type": "Restaurant",
+    "day": 16,
+    "time": "7 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Reserve",
+    "by": "2027-09-30",
+    "who": "Open",
+    "how": "Call 03-6264-6825 or https://www.tablecheck.com/en/ginza-happo",
+    "notes": "About ¥13,000 each. Full charge for changes from the day before."
+   },
+   {
+    "name": "Shibuya Sky tickets",
+    "type": "Experience",
+    "day": 15,
+    "time": "8:40 PM",
+    "for": "Sign-ups",
+    "status": "To book",
+    "contacted": "",
+    "next": "Night slots go on sale 2 weeks ahead",
+    "by": "2027-10-08",
+    "who": "Each person",
+    "how": "Official site or Klook. Info: https://www.gotokyo.org/en/spot/1749/index.html",
+    "notes": "About ¥3,400. Klook works if your card is rejected."
+   },
+   {
+    "name": "Karaoke room (Shinjuku)",
+    "type": "Experience",
+    "day": 15,
+    "time": "10:30 PM",
+    "for": "12",
+    "status": "To book",
+    "contacted": "",
+    "next": "Pick a place and book one big room",
+    "by": "2027-10-08",
+    "who": "Open",
+    "how": "Place not picked yet",
+    "notes": "Everyone meets here after the split evening."
+   },
+   {
+    "name": "Early taxis to Haneda",
+    "type": "Travel",
+    "day": 17,
+    "time": "By flight time",
+    "for": "Early flyers",
+    "status": "To book",
+    "contacted": "",
+    "next": "Book the night before",
+    "by": "2027-10-23",
+    "who": "Each person",
+    "how": "GO taxi app",
+    "notes": "Only for flights before noon. Share 3 or 4 to a taxi."
+   }
+  ]
+ },
  "budgetExpenses": [
   {
    "item": "Airfare",
@@ -3048,6 +3507,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "Son keeps this page up to date with help from Claude (Anthropic's AI assistant). The group views it; nobody else needs an account.",
    "All the trip data is stored inside the page itself. Each update is a new version, published to GitHub Pages at the same link.",
    "Plan sign-ups on the Itinerary tab are the one live part: they save to a Google Sheet Son owns, and only roster names can sign up.",
+   "The Bookings tab tracks every stay, ride, restaurant and ticket we need to reserve, with its status and the next date to act on.",
    "Prices are estimates converted at a fixed yen-to-dollar rate (shown in the Budget tab). Lodging totals are ranges until stays are booked.",
    "Map and route links open in Google Maps. Dates are tentative; the 17-day length is firm.",
    "Spot something wrong or want something added? Message Son."
@@ -3090,6 +3550,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
  },
  "changelog": [
+  {
+   "version": "2.67",
+   "date": "Dec 16, 2026",
+   "title": "Bookings tracker",
+   "changes": [
+    "New Bookings tab: all 30 things we need to reserve, from hotels and vans to restaurants and tickets. Each one shows its status, the next step and date, who's handling it, and how to book.",
+    "Filter it by type, or see only what's open for someone to take. The same list is on the new Bookings tab of the trip sheet.",
+    "Added booking links or phone numbers for the three Osaka dinners that didn't have one."
+   ]
+  },
   {
    "version": "2.66",
    "date": "Dec 16, 2026",
@@ -5563,11 +6033,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button class="tab-btn" data-tab="squad"><span class="tab-num">02</span>Squad</button>
     <button class="tab-btn" data-tab="itinerary"><span class="tab-num">03</span>Itinerary</button>
     <button class="tab-btn" data-tab="lodging"><span class="tab-num">04</span>Lodging</button>
-    <button class="tab-btn" data-tab="budget"><span class="tab-num">05</span>Budget</button>
-    <button class="tab-btn" data-tab="wishlist"><span class="tab-num">06</span>Wishlist</button>
-    <button class="tab-btn" data-tab="howto"><span class="tab-num">07</span>How-to</button>
-    <button class="tab-btn" data-tab="map"><span class="tab-num">08</span>Map</button>
-    <button class="tab-btn" data-tab="about"><span class="tab-num">09</span>About</button>
+    <button class="tab-btn" data-tab="bookings"><span class="tab-num">05</span>Bookings</button>
+    <button class="tab-btn" data-tab="budget"><span class="tab-num">06</span>Budget</button>
+    <button class="tab-btn" data-tab="wishlist"><span class="tab-num">07</span>Wishlist</button>
+    <button class="tab-btn" data-tab="howto"><span class="tab-num">08</span>How-to</button>
+    <button class="tab-btn" data-tab="map"><span class="tab-num">09</span>Map</button>
+    <button class="tab-btn" data-tab="about"><span class="tab-num">10</span>About</button>
   </nav>
 
   <div class="wrap">
@@ -5622,7 +6093,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <section class="panel" id="panel-lodging">
       <h2 class="panel-title">Where We Sleep <span class="jp">宿</span></h2>
       <div class="panel-sub">Where we might stay each night, plus alarms for the stays that only open on a set date. Costs here feed the Budget tab.</div>
-      <div class="budget-callout"><b>Nothing here is booked yet.</b> These are options we're considering, not final picks. We may end up somewhere else (Takayama already has two options). Prices come from listings we looked at and will change by the time we book.</div>
+      <div class="budget-callout"><b>Most of these aren't booked yet.</b> They're options we're considering, not final picks, unless the status says Booked. We may end up somewhere else. Prices come from listings we looked at and will change by the time we book.</div>
 
       <div class="lodge-top">
         <div class="card card-pad">
@@ -5654,6 +6125,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <button class="btn small" id="stay-add-btn">+ Add a stay</button>
       </div>
       <div class="stay-list" id="stay-list"></div>
+    </section>
+
+    <!-- ===================== BOOKINGS ===================== -->
+    <section class="panel" id="panel-bookings">
+      <h2 class="panel-title">Bookings <span class="jp">予約</span></h2>
+      <div class="panel-sub">Everything we need to reserve, sorted by what's due next. Want to take one that's open? Tell Son and he'll put your name on it.</div>
+      <div class="bk-sum" id="bk-sum"></div>
+      <div class="bk-filters" id="bk-filters" role="group" aria-label="Filter bookings"></div>
+      <div id="bk-list"></div>
     </section>
 
     <!-- ===================== BUDGET ===================== -->
@@ -6118,7 +6598,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       m.setAttribute('aria-label', el.checked ? 'yes' : 'no');
       el.replaceWith(m);
     });
-    document.querySelectorAll('#app .wrap button:not(.tab-btn):not([data-goto]):not([data-guide]):not([data-export]):not([data-squad]):not([data-pk-reset])').forEach(el=>{
+    document.querySelectorAll('#app .wrap button:not(.tab-btn):not([data-goto]):not([data-guide]):not([data-export]):not([data-squad]):not([data-pk-reset]):not([data-bk])').forEach(el=>{
       el.setAttribute('disabled',''); el.setAttribute('tabindex','-1');
     });
     if(leafletMap) stopMarkers.forEach(m=>{ if(m.dragging) m.dragging.disable(); });
@@ -7332,6 +7812,61 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     btn.addEventListener('click', ()=>{ try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } });
   })();
 
+  /* ============================================================
+     BOOKINGS TAB (data.bookings.items; the sheet's Bookings tab holds the same list)
+     ============================================================ */
+  let BK_FILTER = 'All';
+  const BK_FILTERS = [['All','All'],['Stay','Stays'],['Travel','Travel'],['Restaurant','Restaurants'],['Experience','Experiences'],['open','Needs someone'],['wait','Waiting on reply']];
+  function bkLinks(s){
+    return esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]} ↗</a>`);
+  }
+  function bkStatus(b){
+    const l = b.lodgingId && (state.lodging||[]).find(x=> x.id === b.lodgingId);
+    if(l && (l.status === 'booked' || l.status === 'paid')) return 'Booked';
+    return b.status || 'To book';
+  }
+  function bkMatch(b, f){
+    if(f === 'All') return true;
+    if(f === 'open') return /^open$/i.test(b.who||'') && bkStatus(b) !== 'Booked' && bkStatus(b) !== 'Skipped';
+    if(f === 'wait') return bkStatus(b) === 'Waiting on reply';
+    return b.type === f;
+  }
+  function renderBookings(){
+    const holder = document.getElementById('bk-list');
+    if(!holder) return;
+    const all = ((state.bookings && state.bookings.items) || []).slice();
+    const n = s => all.filter(b=> bkStatus(b) === s).length;
+    document.getElementById('bk-sum').innerHTML = [[n('Booked'),'booked'],[n('Waiting on reply'),'waiting on a reply'],[n('To book'),'still to book']]
+      .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+    const fl = document.getElementById('bk-filters');
+    fl.innerHTML = BK_FILTERS.map(f=>`<button type="button" class="bk-chip" data-bk="${f[0]}" aria-pressed="${f[0] === BK_FILTER}">${f[1]} ${all.filter(b=> bkMatch(b, f[0])).length}</button>`).join('');
+    fl.querySelectorAll('[data-bk]').forEach(el=> el.addEventListener('click', ()=>{
+      BK_FILTER = el.getAttribute('data-bk'); renderBookings();
+      const again = document.querySelector(`.bk-chip[data-bk="${BK_FILTER}"]`); if(again) again.focus();
+    }));
+    const today = todayStr();
+    const finished = b => ['Booked','Skipped'].includes(bkStatus(b)) && !b.by;
+    const list = all.filter(b=> bkMatch(b, BK_FILTER)).sort((a,b)=> (finished(a) - finished(b)) || String(a.by||'9').localeCompare(String(b.by||'9')) || ((+a.day||0) - (+b.day||0)));
+    const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    let h = '', cur = null;
+    list.forEach(b=>{
+      const g = finished(b) ? 'Done' : (b.by ? 'Due in ' + MON[+b.by.slice(5,7)-1] + ' ' + b.by.slice(0,4) : 'No date yet');
+      if(g !== cur){ h += (cur === null ? '' : '</div>') + `<h3 class="bk-month">${esc(g)}</h3><div class="card">`; cur = g; }
+      const st = bkStatus(b), day = (state.itinerary||[])[(+b.day||0)-1];
+      const left = b.by ? diffDays(today, b.by) : null;
+      const leftText = left === null ? '' : left < 0 ? `${-left} day${left === -1 ? '' : 's'} late` : left === 0 ? 'today' : `${left} day${left === 1 ? '' : 's'} left`;
+      const cls = {'Booked':'done','Waiting on reply':'wait','Skipped':'skip'}[st] || '';
+      const people = /^\d+$/.test(b['for']||'') ? b['for'] + ' people' : b['for'];
+      const meta = [day && day.date ? niceDate(day.date) : '', b.time, people].filter(Boolean).join(' · ');
+      h += `<div class="bk-row">
+        <div><div class="bk-name">${esc(b.name)}</div><div class="bk-meta">${esc(b.type)} · ${esc(meta)}</div>${b.contacted ? `<div class="bk-meta">${st === 'Booked' ? 'Booked' : 'Contacted'} ${esc(fullDate(b.contacted))}</div>` : ''}</div>
+        <div><div class="bk-next">${esc(b.next)}</div><div class="bk-how">${bkLinks(b.how)}</div>${b.notes ? `<div class="bk-how">${esc(b.notes)}</div>` : ''}</div>
+        <div class="bk-side"><span class="bk-st ${cls}">${esc(st)}</span>${b.by ? `<div class="bk-due${left <= 14 ? ' soon' : ''}">By ${esc(fullDate(b.by))}<br>${leftText}</div>` : ''}<div class="bk-who">${/^open$/i.test(b.who||'') ? '<b>Needs someone</b>' : esc(b.who||'')}</div></div>
+      </div>`;
+    });
+    holder.innerHTML = h ? h + '</div>' : '<div class="panel-sub">Nothing here right now.</div>';
+  }
+
   function renderAbout(){
     const a = state.about || {}, fp = a.footprint || {};
     document.getElementById('about-intro').textContent = a.intro || '';
@@ -7564,7 +8099,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
   const LODGE_STATUS = { 'booked':'booked', 'paid':'paid', 'alternative':'backup', 'cancelled':'cancelled' };
   function applySheet(j){
     if(!j || j.source !== 'sheet') return false;
-    const sig = JSON.stringify([j.timeline, j.budget, j.lodging, j.headcount, j.fxRate]);
+    const sig = JSON.stringify([j.timeline, j.budget, j.lodging, j.bookings, j.headcount, j.fxRate]);
     if(sig === SHEET_SIG) return false;
     SHEET_SIG = sig;
     if(Array.isArray(j.timeline) && j.timeline.length){
@@ -7594,6 +8129,14 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
         if(row.guests > 0) l.guests = row.guests;
       });
     }
+    // Only once the trip sheet's script sends its Bookings tab; until then data.json is the list.
+    if(Array.isArray(j.bookings) && j.bookings.length){
+      const old = (state.bookings && state.bookings.items) || [];
+      state.bookings = { items: j.bookings.filter(b=> b && b.name).map(b=>{
+        const m = old.find(x=> x.name === b.name);
+        return Object.assign({}, m || {}, b);
+      }) };
+    }
     if(j.headcount > 0) state.headcount = j.headcount;
     if(j.fxRate > 0 && state.fx) state.fx.rate = j.fxRate;
     return true;
@@ -7601,7 +8144,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
   function rerenderFromSheet(){
     try{
       const hc = document.getElementById('headcount-input'); if(hc) hc.value = state.headcount;
-      renderTimeline(); renderCountdowns(); renderLodging(); renderExpenses(); renderAccom();
+      renderTimeline(); renderCountdowns(); renderLodging(); renderBookings(); renderExpenses(); renderAccom();
       renderPaymentMatrix(); computeTotals(); updateHeaderStats(); applyReadOnly();
     }catch(e){ console.warn('sheet render', e); }
   }
@@ -8019,6 +8562,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     renderSquad();
     renderItinerary();
     renderLodging();
+    renderBookings();
     renderExpenses();
     renderAccom();
     renderPaymentMatrix();
