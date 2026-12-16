@@ -945,6 +945,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .bk-chip:hover{ border-color:var(--indigo); }
   .bk-chip[aria-pressed="true"]{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
   .bk-chip:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+  .pay-slot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:4px 10px; padding:5px 0; font-size:13px; }
+  .pay-slot + .pay-slot{ border-top:1px dashed var(--line); }
+  .pay-slot .amt{ font-family:'JetBrains Mono',monospace; font-weight:700; }
+  .pay-slot .plan-btn{ align-self:auto; min-height:40px; }
+  #pay-card .bk-row{ grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); padding:13px 0; }
+  .pay-sum{ margin:0 0 12px; font-size:14px; line-height:1.5; }
+  .pay-me{ margin:0 0 6px; }
+  @media (max-width:760px){ #pay-card .bk-row{ grid-template-columns:1fr; } .pay-slot{ justify-content:flex-start; } }
   .bk-month{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:18px; margin:20px 0 8px; }
   .bk-row{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) 128px; gap:6px 20px; padding:13px 16px; border-bottom:1px solid var(--line); }
   .bk-row:last-child{ border-bottom:none; }
@@ -1397,7 +1405,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script type="application/json" id="trip-data-inline">{
  "meta": {
   "updated": "2026-12-16",
-  "note": "Both Tokyo hotel stays are booked at Sunshine City Prince in Ikebukuro: about $237 each for Oct 9 to 12 and $165 each for Oct 22 to 24, paid at check-in. We're aiming for Oct 8 to 24, but the dates aren't final until Son buys his tickets in mid to late March, so please don't book flights before then. Final head count is due Mar 31. The group plan lives in the Google Sheet."
+  "note": "Claim a bill: each of us covers one hotel, house or van on our own card, and we settle up at the end. See the Budget tab, or the Who Pays tab in the trip sheet. Both Tokyo stays are booked. We're aiming for Oct 8 to 24, but the dates aren't final until Son buys his tickets in mid to late March, so please don't book flights before then. Final head count is due Mar 31."
  },
  "squadColumns": [
   {
@@ -3596,6 +3604,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
  },
  "changelog": [
   {
+   "version": "2.75",
+   "date": "Dec 16, 2026",
+   "title": "Who's covering which bill",
+   "changes": [
+    "New on the Budget tab: a list of every hotel, house and van we have to pay for, split so each of us can cover one on our own card.",
+    "To claim one, pick your name on the Who Pays tab of the trip sheet. That tab also works out who owes what at the end.",
+    "Benton Guesthouse is already Son's. The other 12 are open."
+   ]
+  },
+  {
    "version": "2.74",
    "date": "Dec 16, 2026",
    "title": "First Tokyo hotel is booked: Sunshine City Prince again",
@@ -4362,7 +4380,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "Some days are group days (like Oct 12 in Hakone). Everyone goes, so there's nothing to sign up for.",
    "Travel, driving and where we sleep stay the same for everyone. Plans are just what you do with the day.",
    "Want to host your own plan? Send it to Son (day, title, a line or two on what you'll do) and he'll add it."
-  ]
+  ],
+  "payEndpoint": ""
  },
  "guides": [
   {
@@ -6092,7 +6111,139 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
    ]
   }
- ]
+ ],
+ "payers": {
+  "items": [
+   {
+    "code": "prince1-a",
+    "bill": "Sunshine City Prince, Oct 9 to 12",
+    "part": "Room 1",
+    "when": "Oct 9, check-in",
+    "how": "At the front desk. Try to land early, since it's due when the first of us checks in. We're asking the hotel if each room can go on a different card.",
+    "who": "",
+    "lodgingId": "tokyohotels",
+    "split": 2
+   },
+   {
+    "code": "prince1-b",
+    "bill": "Sunshine City Prince, Oct 9 to 12",
+    "part": "Room 2",
+    "when": "Oct 9, check-in",
+    "how": "",
+    "who": "",
+    "lodgingId": "tokyohotels",
+    "split": 2
+   },
+   {
+    "code": "van-a",
+    "bill": "Minivan rental, Oct 11 to 22",
+    "part": "Van 1",
+    "when": "Oct 11, pickup",
+    "how": "At the rental office. Best for a driver, since rental shops often want the driver's own card.",
+    "who": "",
+    "yen": 200000
+   },
+   {
+    "code": "van-b",
+    "bill": "Minivan rental, Oct 11 to 22",
+    "part": "Van 2",
+    "when": "Oct 11, pickup",
+    "how": "",
+    "who": "",
+    "yen": 200000
+   },
+   {
+    "code": "kansuiro-a",
+    "bill": "Motoyu Kansuiro, Oct 12 (Hakone)",
+    "part": "Room 1",
+    "when": "Around Oct 12",
+    "how": "Not booked yet. We'll know how to pay once it is.",
+    "who": "",
+    "lodgingId": "kansuiro",
+    "split": 2
+   },
+   {
+    "code": "kansuiro-b",
+    "bill": "Motoyu Kansuiro, Oct 12 (Hakone)",
+    "part": "Room 2",
+    "when": "Around Oct 12",
+    "how": "",
+    "who": "",
+    "lodgingId": "kansuiro",
+    "split": 2
+   },
+   {
+    "code": "wood",
+    "bill": "Hotel Wood Takayama, Oct 13 to 15",
+    "part": "All 4 rooms",
+    "when": "Around Oct 13",
+    "how": "Not booked yet. We'll know how to pay once it is.",
+    "who": "",
+    "lodgingId": "hotelwood",
+    "split": 1
+   },
+   {
+    "code": "osaka-a",
+    "bill": "Osaka hotel, Oct 15 to 18 (Royal Classic Osaka)",
+    "part": "Half the rooms",
+    "when": "Around Oct 15",
+    "how": "Not booked yet. We'll know how to pay once it is.",
+    "who": "",
+    "lodgingId": "osaka",
+    "split": 2
+   },
+   {
+    "code": "osaka-b",
+    "bill": "Osaka hotel, Oct 15 to 18 (Royal Classic Osaka)",
+    "part": "The other half",
+    "when": "Around Oct 15",
+    "how": "",
+    "who": "",
+    "lodgingId": "osaka",
+    "split": 2
+   },
+   {
+    "code": "onomichi",
+    "bill": "Onomichi house, Oct 18 to 22",
+    "part": "Whole house",
+    "when": "When we book, or near the stay",
+    "how": "Not booked yet. If we book it on Airbnb, whoever pays has to make the booking, so tell Son before he books it.",
+    "who": "",
+    "lodgingId": "onomichi",
+    "split": 1
+   },
+   {
+    "code": "benton",
+    "bill": "Benton Guesthouse, Oct 20 (Omishima)",
+    "part": "Whole house",
+    "when": "Sep 28, 2027",
+    "how": "Already booked on Son's Airbnb, which charges him on Sep 28.",
+    "who": "Son",
+    "lodgingId": "setoda",
+    "split": 1
+   },
+   {
+    "code": "prince2-a",
+    "bill": "Sunshine City Prince, Oct 22 to 24",
+    "part": "Room 1",
+    "when": "Oct 22, check-in",
+    "how": "At the front desk. We're asking the hotel if each room can go on a different card.",
+    "who": "",
+    "lodgingId": "tokyo2",
+    "split": 2
+   },
+   {
+    "code": "prince2-b",
+    "bill": "Sunshine City Prince, Oct 22 to 24",
+    "part": "Room 2",
+    "when": "Oct 22, check-in",
+    "how": "",
+    "who": "",
+    "lodgingId": "tokyo2",
+    "split": 2
+   }
+  ]
+ }
 }</script>
 
 <div id="loading" class="loading-screen">
@@ -6257,6 +6408,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="budget-callout"><b>Everything on this tab is an estimate, not a quote.</b> Prices come from current listings and averages, and fares, rates, fuel and the exchange rate will move before we book. Final numbers will be set as things are booked. Drinking, karaoke, souvenirs and clubbing aren't included, so budget separately for those.</div>
 
       <div class="fx-box" id="fx-box" style="display:none;"></div>
+
+      <div class="card card-pad" id="pay-card" style="margin-bottom:20px; display:none;">
+        <h3>Who's covering which bill</h3>
+        <div class="panel-sub" style="margin:-4px 0 10px;">So no one person pays for everything, each of us covers one bill on our own card. At the end we settle the difference, so everyone pays the same share.</div>
+        <div class="pay-sum" id="pay-sum"></div>
+        <div class="signup-me pay-me live-ctl" id="pay-me-row" style="display:none;"><label for="pay-me">I am</label><select id="pay-me"></select><span class="signup-status" id="pay-status"></span></div>
+        <div id="pay-list"></div>
+      </div>
 
       <div class="budget-grid">
         <div class="card card-pad">
@@ -6713,7 +6872,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       m.setAttribute('aria-label', el.checked ? 'yes' : 'no');
       el.replaceWith(m);
     });
-    document.querySelectorAll('#app .wrap button:not(.tab-btn):not([data-goto]):not([data-guide]):not([data-export]):not([data-squad]):not([data-pk-reset]):not([data-bk])').forEach(el=>{
+    document.querySelectorAll('#app .wrap button:not(.tab-btn):not([data-goto]):not([data-guide]):not([data-export]):not([data-squad]):not([data-pk-reset]):not([data-bk]):not([data-pay])').forEach(el=>{
       el.setAttribute('disabled',''); el.setAttribute('tabindex','-1');
     });
     if(leafletMap) stopMarkers.forEach(m=>{ if(m.dragging) m.dragging.disable(); });
@@ -8011,7 +8170,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     try{ SU.me ? localStorage.setItem('jp27-me', SU.me) : localStorage.removeItem('jp27-me'); }catch(err){}
     const a = document.getElementById('me-select'); if(a){ a.value = SU.me; a.classList.remove('need'); }
     const b = document.getElementById('squad-me'); if(b){ b.value = SU.me; b.classList.remove('need'); }
-    renderPlans(); renderSquad();
+    renderPlans(); renderSquad(); renderPay();
   }
   function renderSquadStatus(){
     const el = document.getElementById('squad-status'); if(!el) return;
@@ -8259,7 +8418,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
   function rerenderFromSheet(){
     try{
       const hc = document.getElementById('headcount-input'); if(hc) hc.value = state.headcount;
-      renderTimeline(); renderCountdowns(); renderLodging(); renderBookings(); renderExpenses(); renderAccom();
+      renderTimeline(); renderCountdowns(); renderLodging(); renderBookings(); renderExpenses(); renderAccom(); renderPay();
       renderPaymentMatrix(); computeTotals(); updateHeaderStats(); applyReadOnly();
     }catch(e){ console.warn('sheet render', e); }
   }
@@ -8312,6 +8471,85 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
   document.getElementById('squad-me').addEventListener('change', e=> setMe(e.target.value));
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible' && SU.loaded) loadSignups(); });
   setInterval(()=>{ if(document.visibilityState === 'visible' && SU.loaded && !SU.saving) loadSignups(); }, 60000);
+
+  /* Who covers which bill (data.payers). With signups.payEndpoint set, names come live from the
+     Who Pays tab and people can claim here; without it, the list shows the names in data.json. */
+  const PAY = { who:null, loaded:false, error:false, saving:'', msg:'', err:false };
+  function payEndpoint(){ return (state.signups && state.signups.payEndpoint) || ''; }
+  function payWho(b){ return (PAY.who ? PAY.who[b.code] : b.who) || ''; }
+  function payAmt(b){
+    if(b.yen) return { v: b.yen / ((state.fx && state.fx.rate) || 155), firm:false };
+    const l = (state.lodging||[]).find(x=> x.id === b.lodgingId);
+    return { v: l ? (+l.cost||0) / (b.split||1) : 0, firm: !!l && isFirm(l) };
+  }
+  function renderPay(){
+    const card = document.getElementById('pay-card'); if(!card) return;
+    const items = (state.payers && state.payers.items) || [];
+    card.style.display = items.length ? '' : 'none';
+    if(!items.length) return;
+    const live = !!payEndpoint() && PAY.loaded && !PAY.error;
+    const open = items.filter(b=> !payWho(b)).length;
+    const total = items.reduce((s,b)=> s + payAmt(b).v, 0);
+    document.getElementById('pay-sum').innerHTML = `<b>${open ? `${open} of ${items.length} still open.` : 'All covered.'}</b> An even share of all of these is about <b>${fmt(Math.round(total / (state.headcount||1)))}</b> each.` +
+      (live ? '' : ' To claim one, pick your name on the <b>Who Pays</b> tab of the trip sheet, or tell Son.');
+    const row = document.getElementById('pay-me-row'), sel = document.getElementById('pay-me');
+    row.style.display = payEndpoint() ? '' : 'none';
+    sel.innerHTML = '<option value="">Pick your name…</option>' + rosterNames().map(n=>`<option${n===SU.me?' selected':''}>${esc(n)}</option>`).join('');
+    const st = document.getElementById('pay-status');
+    st.textContent = PAY.saving ? 'Saving…' : PAY.msg ? PAY.msg : PAY.error ? "Couldn't reach the trip sheet. Refresh to try again." : !PAY.loaded ? 'Loading…' : !SU.me ? 'Pick your name to claim a bill.' : '';
+    st.classList.toggle('err', PAY.err || PAY.error);
+    let h = '', i = 0;
+    while(i < items.length){
+      const g = items.filter(x=> x.bill === items[i].bill), b = g[0];
+      h += `<div class="bk-row"><div><div class="bk-name">${esc(b.bill)}</div><div class="bk-meta">Paid: ${esc(b.when)}</div><div class="bk-how">${esc(b.how)}</div></div><div>` + g.map(x=>{
+        const w = payWho(x), a = payAmt(x), mine = w && w === SU.me;
+        const btn = !live ? '' : !w ? `<button type="button" class="plan-btn" data-pay="${esc(x.code)}" aria-label="I'll pay: ${esc(x.bill)}, ${esc(x.part)}" ${PAY.saving?'disabled':''}>I'll pay</button>`
+          : mine ? `<button type="button" class="plan-btn leave" data-pay="${esc(x.code)}" aria-label="Give up: ${esc(x.bill)}, ${esc(x.part)}" ${PAY.saving?'disabled':''}>Give up</button>` : '';
+        return `<div class="pay-slot"><span>${esc(x.part)}</span><span class="amt">${a.firm ? fmt(Math.round(a.v)) : fmtEst(a.v)}</span><span class="bk-st ${w ? 'done' : 'wait'}">${w ? esc(w) + (mine ? ' (you)' : '') : 'Open'}</span>${btn}</div>`;
+      }).join('') + '</div></div>';
+      i += g.length;
+    }
+    const list = document.getElementById('pay-list');
+    list.innerHTML = h;
+    list.querySelectorAll('[data-pay]').forEach(el=> el.addEventListener('click', ()=> claimPay(el.getAttribute('data-pay'))));
+  }
+  function takePay(j){
+    PAY.who = j.payers || {}; PAY.loaded = true; PAY.error = false;
+    if(Array.isArray(j.bookings) && j.bookings.length){
+      const old = (state.bookings && state.bookings.items) || [];
+      state.bookings = { items: j.bookings.filter(b=> b && b.name).map(b=> Object.assign({}, old.find(x=> x.name === b.name) || {}, b)) };
+      renderBookings();
+    }
+    renderPay();
+  }
+  async function loadPay(){
+    if(!payEndpoint()) return;
+    try{
+      const r = await fetch(payEndpoint() + '?t=' + Date.now()); const j = await r.json();
+      if(!j || !j.ok) throw new Error('bad');
+      if(!PAY.saving) takePay(j);
+    }catch(e){ PAY.error = true; renderPay(); }
+  }
+  async function claimPay(code){
+    if(PAY.saving) return;
+    const b = state.payers.items.find(x=> x.code === code); if(!b) return;
+    if(!SU.me){ PAY.msg = 'Pick your name first.'; PAY.err = true; renderPay(); document.getElementById('pay-me').focus(); return; }
+    const claim = !payWho(b);
+    PAY.saving = code; PAY.msg = ''; PAY.err = false; renderPay();
+    try{
+      const r = await fetch(payEndpoint(), { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ name: SU.me, code, claim }) });
+      const j = await r.json();
+      PAY.saving = '';
+      if(j && j.payers) takePay(j);
+      if(!j || !j.ok){ PAY.err = true; PAY.msg = j && j.error === 'taken' ? `${payWho(b)} already has that one.` : "Couldn't save. Try again in a minute."; }
+      else PAY.msg = claim ? `Saved. You've got ${b.bill}, ${b.part}.` : 'Saved. That one is open again.';
+    }catch(e){ PAY.saving = ''; PAY.err = true; PAY.msg = "Couldn't save. Check your connection and try again."; }
+    renderPay();
+    const again = document.querySelector(`[data-pay="${code}"]`); if(again) again.focus();
+  }
+  document.getElementById('pay-me').addEventListener('change', e=>{ PAY.msg = ''; PAY.err = false; setMe(e.target.value); });
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible' && PAY.loaded) loadPay(); });
+  setInterval(()=>{ if(document.visibilityState === 'visible' && PAY.loaded && !PAY.saving) loadPay(); }, 60000);
 
   function openTabFromHash(){
     const h = (location.hash || '').replace('#','');
@@ -8681,6 +8919,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     renderExpenses();
     renderAccom();
     renderPaymentMatrix();
+    renderPay();
     renderWishlist();
     renderGuides();
     renderStopList();
@@ -8701,6 +8940,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     renderAll();
     openTabFromHash();
     loadSignups();
+    loadPay();
   }
 
   init();
