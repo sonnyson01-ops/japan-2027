@@ -1405,7 +1405,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <script type="application/json" id="trip-data-inline">{
  "meta": {
   "updated": "2026-12-16",
-  "note": "Claim a bill: each of us covers one hotel, house or van on our own card, and we settle up at the end. See the Budget tab, or the Who Pays tab in the trip sheet. Both Tokyo stays are booked. We're aiming for Oct 8 to 24, but the dates aren't final until Son buys his tickets in mid to late March, so please don't book flights before then. Final head count is due Mar 31."
+  "note": "Claim a bill: each of us covers one hotel, house or van on our own card, and we settle up at the end. Claim yours on the Budget tab. Both Tokyo stays are booked. We're aiming for Oct 8 to 24, but the dates aren't final until Son buys his tickets in mid to late March, so please don't book flights before then. Final head count is due Mar 31."
  },
  "squadColumns": [
   {
@@ -3604,6 +3604,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
  },
  "changelog": [
   {
+   "version": "2.79",
+   "date": "Dec 16, 2026",
+   "title": "Claim a bill right on the page",
+   "changes": [
+    "You can now claim a bill on the Budget tab: pick your name, then tap \"I'll pay\". It saves to the Who Pays tab in the trip sheet, and names picked there show up here too.",
+    "The Bookings tab now updates from the trip sheet."
+   ]
+  },
+  {
    "version": "2.78",
    "date": "Dec 16, 2026",
    "title": "Kansuiro price confirmed for 6 people",
@@ -4407,7 +4416,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    "Travel, driving and where we sleep stay the same for everyone. Plans are just what you do with the day.",
    "Want to host your own plan? Send it to Son (day, title, a line or two on what you'll do) and he'll add it."
   ],
-  "payEndpoint": ""
+  "payEndpoint": "https://script.google.com/macros/s/AKfycbzhyzRP_Ku_CMXBHRK0cB1ncEvpGCmyh5DWcoR_o-G5EJeYUfvZDQ3PxgCvEqQ9tleD5A/exec"
  },
  "guides": [
   {
@@ -8544,7 +8553,7 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     PAY.who = j.payers || {}; PAY.loaded = true; PAY.error = false;
     if(Array.isArray(j.bookings) && j.bookings.length){
       const old = (state.bookings && state.bookings.items) || [];
-      state.bookings = { items: j.bookings.filter(b=> b && b.name).map(b=> Object.assign({}, old.find(x=> x.name === b.name) || {}, b)) };
+      state.bookings = { items: j.bookings.filter(b=> b && b.name).map(b=> { const o = old.find(x=> x.name === b.name) || {}; return Object.assign({}, o, b, { by: b.by || o.by || '', contacted: b.contacted || o.contacted || '' }); }) };
       renderBookings();
     }
     renderPay();
