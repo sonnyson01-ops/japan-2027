@@ -4278,6 +4278,23 @@ ${readOnly ? '' : `<div class="fld full"><div class="lbl">Notes</div><textarea r
     openTabFromHash();
     loadSignups();
     loadPay();
+    loadTimes();
+  }
+  /* Sheet → page: landing and departure times from the Squad tab (read-only script). */
+  async function loadTimes(){
+    const u = state.signups && state.signups.timesEndpoint;
+    if(!u) return;
+    try{
+      const r = await fetch(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now());
+      const j = await r.json();
+      if(!j || !Array.isArray(j.times)) return;
+      let changed = false;
+      j.times.forEach(t=>{
+        const p = (state.rsvp || []).find(x=> x.name === t.name); if(!p) return;
+        ['land','leave'].forEach(k=>{ const v = String(t[k] || '').trim().slice(0, 40); if((p[k] || '') !== v){ p[k] = v; changed = true; } });
+      });
+      if(changed){ renderSquad(); renderItinerary(); renderPlans(); applyReadOnly(); }
+    }catch(e){}
   }
 
   init();
